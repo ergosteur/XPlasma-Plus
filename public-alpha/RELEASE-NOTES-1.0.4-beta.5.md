@@ -15,7 +15,7 @@ The underlying fixes, before packaging:
 
 This release's packaged archive:
 
-- **PLACEHOLDER — fill in after VM smoke test.**
+- **Fedora 45, Kubuntu 26.04 and Debian 13:** freshly built from this commit, installed end-to-end in clean VMs (theme Royale, every supported feature for that Plasma version); the fork's checks pass on all three (14 OK, 0 FAIL each). Dolphin's "Network" sidebar icon and Folder Color picker were also checked visually (screenshots of the live, running desktop, not just the installed files) on Kubuntu and Debian, and a color was actually applied and confirmed on Kubuntu. Debian 13's KDE Gear (25.04) predates the Folder Color picker itself, so that specific UI isn't present there regardless of this fork — the underlying fix still applies wherever the picker is available.
 
 ## New and fixed in the 1.0.4 betas
 
