@@ -68,6 +68,14 @@ OVERRIDES = {
     # mounted network shares in Dolphin's sidebar (Solid's fstab entries use network-server): the XP
     # Network Folder art the pack also uses for folder-network / folder-remote, not "Remote Desktop Server"
     "network-server": ("folder-network", "places"), "network-server-symbolic": ("folder-network", "places"),
+    # Dolphin's built-in "Network" Places entry (remote:/) carries its own icon override in user-places.xbel
+    # (network-workgroup -- My Network Places, globe+monitor), and newer Frameworks honours that. Older ones
+    # (confirmed: Debian 13's Plasma 6.3) ignore it for this built-in entry and fall back to folder-network --
+    # which the pack mapped to XP's folder-remote art (a folder+cable, drawn for an actual shared folder, not
+    # "the whole network"). Make folder-network itself the My Network Places picture so Dolphin's sidebar looks
+    # right regardless of which name wins on a given system; folder-remote (the actual shared-folder icon) is
+    # untouched.
+    "folder-network": ("network-workgroup", "places"),
     # Solid overlays Dolphin's Places panel with these: the pack maps both to the Local Disk picture, so every
     # device got a tiny drive drawn on it. Owner's choice: nothing when mounted, Papirus's orange X when not.
     # XPlasma Primary's own drive-harddisk at <=32px is the flat Removable Disk slab, only 48px+ is the real XP Local
