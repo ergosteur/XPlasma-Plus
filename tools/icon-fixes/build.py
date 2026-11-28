@@ -528,9 +528,13 @@ def script_art(palette, size):
 
 
 def folder_color_art(size, hue, sat, val):
+    # The pack's own folder art is a genuinely different drawing per size, not one scaled down (art() already
+    # picks the right one); below 32px it reads flatter/lighter, so the fixed sat/val ratios (tuned against the
+    # 48px art) leave small sizes looking pastel next to Breeze's own crisp small icons. Boost saturation there.
+    boost = 1 + max(0, 32 - size) / 32 * 0.5
     img = art("folder", size)
     h, s, v = img.convert("RGB").convert("HSV").split()
-    out = Image.merge("HSV", (h.point(lambda x: round(hue / 360 * 255)), s.point(lambda x: min(255, round(x * sat))),
+    out = Image.merge("HSV", (h.point(lambda x: round(hue / 360 * 255)), s.point(lambda x: min(255, round(x * sat * boost))),
                               v.point(lambda x: min(255, round(x * val))))).convert("RGB").convert("RGBA")
     out.putalpha(img.getchannel("A"))
     return out
