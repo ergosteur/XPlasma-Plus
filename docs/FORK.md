@@ -85,3 +85,13 @@ What has been covered so far: Fedora 45 (Plasma 6.8, also with Fedora Budgie's `
   explanation (`system_profile.py`'s `displaymanager` detection) whenever the system's `display-manager.service`
   resolves to `plasmalogin.service`, same as the existing non-systemd/no-package-manager disables. Other features
   (desktop, taskbar, boot splash) are unaffected.
+- Dolphin's built-in "Network" Places entry (`remote:/`) carries its own icon override in `user-places.xbel`
+  (`network-workgroup`, the real XP "My Network Places" globe+monitor art). Newer KIO Frameworks honours that
+  per-bookmark override; older ones (confirmed: Debian 13's Plasma 6.3) ignore it for this built-in entry and fall
+  back to `folder-network` instead, which the pack mapped to XP's `folder-remote` art (a folder+cable, drawn for an
+  actual shared folder, not "the whole network") -- so the sidebar showed the wrong icon there while newer
+  Frameworks showed the right one from the exact same files. A sha256 compare of the icon file across machines
+  found nothing wrong (it wasn't); only an actual screenshot of the live sidebar caught it, because the bug was in
+  which *name* Dolphin resolves for that entry, not the file content. Fixed by adding `folder-network` to
+  `icon-fixes/build.py`'s `OVERRIDES` table so it's also the My Network Places picture, regardless of which name
+  wins on a given system; `folder-remote` is untouched.
